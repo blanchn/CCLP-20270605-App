@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CCLP Playground</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #ffffff; }
+        iframe { width: 100%; height: 100%; border: none; display: block; }
+    </style>
+</head>
+<body>
+  <iframe id="app-frame" allow="camera *; microphone *; clipboard-write *"></iframe>
+  <script>
+    const urls = {
+      exec: "https://script.google.com/macros/s/AKfycbzZiFBtxD8N8BA_otQP180S3QkptRZw04eDIjH0ADYTYYy5TSZBHLk0Mfhzc_XIzY_f/exec",
+      dev:  "https://script.google.com/macros/s/AKfycbzduNoZW2xgg5hSxhmxIoPEoVAxDfwCZbbAaaWBKaI/dev"
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const mode = params.get("env") === "dev" ? "dev" : "exec";
+    params.delete("env"); // Retire "env=dev" pour ne garder que ?view=scan1
+
+    const queryString = params.toString();
+    document.getElementById("app-frame").src = urls[mode] + (queryString ? "?" + queryString : "");
+  </script>
+</body>
+
+    
+</html>
